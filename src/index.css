@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+@theme {
+  /* Warm Celluloid Darkroom Tokens — zero default Tailwind palette usage */
+  --color-obsidian: #0E0D0B;
+  --color-charcoal: #161411;
+  --color-elevated: #1E1B17;
+  --color-bone: #EDE8DF;
+  --color-ash: #9E9689;
+  --color-ash-dim: #756E63;
+  --color-accent: #C84B31;
+  --color-accent-hover: #DC5A3F;
+  --color-hairline: rgba(237, 232, 223, 0.14);
+  --color-hairline-strong: rgba(237, 232, 223, 0.28);
+
+  /* Editorial Font Families */
+  --font-display: "Instrument Serif", "Noto Serif Thai", Georgia, serif;
+  --font-thai-serif: "Noto Serif Thai", "Instrument Serif", Georgia, serif;
+  --font-sans: "IBM Plex Sans Thai", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Sharp editorial radii */
+  --radius-none: 0px;
+  --radius-frame: 2px;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --bg-obsidian: #0E0D0B;
+    --bg-charcoal: #161411;
+    --bg-elevated: #1E1B17;
+    --ink-bone: #EDE8DF;
+    --ink-ash: #9E9689;
+    --ink-ash-dim: #756E63;
+    --rule-hairline: rgba(237, 232, 223, 0.14);
+    --rule-strong: rgba(237, 232, 223, 0.28);
+    --accent-tungsten: #C84B31;
+    --accent-tungsten-soft: rgba(200, 75, 49, 0.14);
+    --accent-tungsten-line: rgba(200, 75, 49, 0.55);
+  }
+
+  html {
+    background-color: var(--bg-obsidian);
+    color: var(--ink-bone);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-obsidian);
+    color: var(--ink-bone);
+    line-height: 1.65;
+    overflow-x: clip;
+    min-height: 100svh;
+  }
+
+  ::selection {
+    background-color: var(--accent-tungsten);
+    color: var(--ink-bone);
+  }
+
+  /* Custom refined focus ring using the single accent */
+  :focus-visible {
+    outline: 1.5px solid var(--accent-tungsten);
+    outline-offset: 2px;
+  }
+
+  button,
+  a,
+  select,
+  textarea,
+  input {
+    font-family: inherit;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* Reduced motion safety */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Editorial Ticket Notch Mask (concave semicircles on left & right seam) */
+.ticket-notch-surface {
+  position: relative;
+  -webkit-mask-image:
+    radial-gradient(circle 9px at 0 var(--notch-y, 68%), transparent 0, transparent 9px, #000 9.5px),
+    radial-gradient(circle 9px at 100% var(--notch-y, 68%), transparent 0, transparent 9px, #000 9.5px);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(circle 9px at 0 var(--notch-y, 68%), transparent 0, transparent 9px, #000 9.5px),
+    radial-gradient(circle 9px at 100% var(--notch-y, 68%), transparent 0, transparent 9px, #000 9.5px);
+  mask-composite: intersect;
+}
+
+.ticket-notch-horizontal {
+  position: relative;
+  -webkit-mask-image:
+    radial-gradient(circle 8px at 0 50%, transparent 0, transparent 8px, #000 8.5px),
+    radial-gradient(circle 8px at 100% 50%, transparent 0, transparent 8px, #000 8.5px);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(circle 8px at 0 50%, transparent 0, transparent 8px, #000 8.5px),
+    radial-gradient(circle 8px at 100% 50%, transparent 0, transparent 8px, #000 8.5px);
+  mask-composite: intersect;
+}
+
+/* Perforated dashed divider line */
+.perforated-rule {
+  height: 1px;
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(237, 232, 223, 0.24) 0,
+    rgba(237, 232, 223, 0.24) 5px,
+    transparent 5px,
+    transparent 10px
+  );
+}
+
+.perforated-rule-accent {
+  height: 1px;
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(200, 75, 49, 0.5) 0,
+    rgba(200, 75, 49, 0.5) 5px,
+    transparent 5px,
+    transparent 10px
+  );
+}
+
+/* Custom hairline scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-obsidian);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(237, 232, 223, 0.18);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(237, 232, 223, 0.34);
+}
